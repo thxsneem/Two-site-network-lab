@@ -1,0 +1,113 @@
+Router>
+Router>en
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#hostname HQ_R
+HQ_R(config)#int g0/0
+HQ_R(config-if)#ip add 10.0.0.2 255.255.255.252
+HQ_R(config-if)#no sh
+
+HQ_R(config-if)#
+%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up
+
+HQ_R(config-if)#int g0/1
+HQ_R(config-if)#ip add 10.0.0.5 255.255.255.252
+HQ_R(config-if)#no sh
+
+HQ_R(config-if)#
+%LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to up
+
+HQ_R(config-if)#ex
+HQ_R(config)#router ospf 1
+HQ_R(config-router)#router
+HQ_R(config-router)#router-id 1.1.1.1
+HQ_R(config-router)#network 10.0.0.0 0.0.0.3 area 0
+HQ_R(config-router)#network 10.0.0.4 0.0.0.3 area 0
+HQ_R(config-router)#ex
+HQ_R(config)#
+
+HQ_R(config)#do sh ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/BDR        00:00:38    10.0.0.1        GigabitEthernet0/0
+HQ_R(config)#do sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C       10.0.0.0/30 is directly connected, GigabitEthernet0/0
+L       10.0.0.2/32 is directly connected, GigabitEthernet0/0
+O    192.168.10.0/24 [110/2] via 10.0.0.1, 00:02:36, GigabitEthernet0/0
+O    192.168.20.0/24 [110/2] via 10.0.0.1, 00:02:26, GigabitEthernet0/0
+O    192.168.30.0/24 [110/2] via 10.0.0.1, 00:02:26, GigabitEthernet0/0
+O    192.168.40.0/24 [110/2] via 10.0.0.1, 00:02:26, GigabitEthernet0/0
+
+HQ_R(config)#
+
+
+
+
+
+
+HQ_R>en
+HQ_R#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+HQ_R(config)#ip domain name lab	
+HQ_R(config)#crypto key generate rsa
+The name for the keys will be: HQ_R.lab
+Choose the size of the key modulus in the range of 360 to 4096 for your
+  General Purpose Keys. Choosing a key modulus greater than 512 may take
+  a few minutes.
+
+How many bits in the modulus [512]: 1024
+% Generating 1024 bit RSA keys, keys will be non-exportable...[OK]
+
+HQ_R(config)#username Admin secret Admin@123
+*Mar 1 3:18:6.534: %SSH-5-ENABLED: SSH 1.99 has been enabled
+HQ_R(config)#ip ssh v
+HQ_R(config)#ip ssh version 2
+HQ_R(config)#line vty 0 4
+HQ_R(config-line)#transport input ssh
+HQ_R(config-line)#login local
+HQ_R(config-line)#ex
+% Ambiguous command: "ex"
+HQ_R(config-line)#exit
+HQ_R(config)#ip access-list standard ADMIN_ONLY
+HQ_R(config-std-nacl)#permit 192.168.20.0 0.0.0.255
+HQ_R(config-std-nacl)#permit 192.168.120.0 0.0.0.255
+HQ_R(config-std-nacl)#ex
+HQ_R(config)#line vty 0 4
+HQ_R(config-line)#acc
+HQ_R(config-line)#access-c
+HQ_R(config-line)#access-class ADMIN_ONLY
+% Incomplete command.
+HQ_R(config-line)#access-class ADMIN_ONLY in
+HQ_R(config-line)#exit
+HQ_R(config)#do wr
+Building configuration...
+[OK]
+HQ_R(config)#
+
+
+HQ_R>en
+HQ_R#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+HQ_R(config)#enable secret lab@123
+HQ_R(config)#line console 0
+HQ_R(config-line)#login local
+HQ_R(config-line)#exit
+HQ_R(config)#
+HQ_R(config)#do wr
+Building configuration...
+[OK]
+HQ_R(config)#

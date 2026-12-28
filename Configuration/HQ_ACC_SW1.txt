@@ -1,0 +1,34 @@
+Switch>en
+Switch#
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#vlan 10
+Switch(config-vlan)# name STAFF
+Switch(config-vlan)#vlan 20
+Switch(config-vlan)# name ADMIN
+Switch(config-vlan)#vlan 30
+Switch(config-vlan)# name GUEST
+Switch(config-vlan)#ex
+Switch(config)#int f0/3
+Switch(config-if)#sw mo tr
+Switch(config-if)#int f0/1
+Switch(config-if)#sw mo acc
+Switch(config-if)#sw acc vlan 10
+Switch(config-if)#int f0/2
+Switch(config-if)#sw mo acc
+Switch(config-if)#sw acc vlan 20
+Switch(config-if)#ex
+Switch(config)#do wr
+Building configuration...
+[OK]
+Switch(config)#
+
+Switch(config)#enable secret lab@123
+Switch(config)#username Admin secret Admin@123
+Switch(config)#line console 0
+Switch(config-line)# login local
+Switch(config-line)#exit
+Switch(config)#do wr
+Building configuration...
+[OK]
+Switch(config)#

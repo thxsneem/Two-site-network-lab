@@ -1,0 +1,40 @@
+Switch>en
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname BR_R
+BR_R(config)#hostname BR_SW
+BR_SW(config)#vlan 110
+BR_SW(config-vlan)# name BR_STAFF
+BR_SW(config-vlan)#vlan 120
+BR_SW(config-vlan)# name BR_ADMIN
+BR_SW(config-vlan)#ex
+BR_SW(config)#int f0/3
+BR_SW(config-if)#sw mo tr
+BR_SW(config-if)#int f0/1
+BR_SW(config-if)#sw mo acc
+BR_SW(config-if)#sw acc vlan 110
+BR_SW(config-if)#int f0/2
+BR_SW(config-if)#sw mo acc
+BR_SW(config-if)#sw acc vlan 120
+BR_SW(config-if)#ex
+BR_SW(config)#do wr
+Building configuration...
+[OK]
+BR_SW(config)#
+
+
+
+BR_SW>
+BR_SW>en
+BR_SW#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+BR_SW(config)#enable secret lab@123
+BR_SW(config)#username Admin secret Admin@123
+BR_SW(config)#line console 0
+BR_SW(config-line)#login local
+BR_SW(config-line)#exit
+BR_SW(config)#
+BR_SW(config)#do wr
+Building configuration...
+[OK]
+BR_SW(config)#
